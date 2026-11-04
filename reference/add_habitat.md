@@ -78,7 +78,7 @@ must stay continuous added on top with `touches = TRUE`.
 
 ``` r
 library(sf)
-#> Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+#> Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 square <- function(a, b) {
   st_sf(geometry = st_sfc(st_polygon(list(
     cbind(c(a, b, b, a, a), c(a, a, b, b, a))))))

@@ -18,7 +18,7 @@
     #> The following objects are masked from 'package:base':
     #> 
     #>     intersect, setdiff, setequal, union
-    #> Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+    #> Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
     #> terra 1.9.50
     #> 
     #> Attaching package: 'terra'
@@ -300,7 +300,7 @@ arr_sim <- rstan::extract(fit_direct, "y_sim")[[1]]
 In the study of Veltman et al. ([2007](#ref-veltman2007cadmium)), an
 equation is given by
 
-\$\$ C\_{}0.68·log(Csoil)1.09 \$\$
+\$\$ C\_{}0.68·log(Csoil)1.09 \$\$
 
 ![](stats_Inference_Direct_files/figure-html/pltSim_direct-1.png)
 
