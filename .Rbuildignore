@@ -31,3 +31,4 @@
 ^inst/extdata/rast_Apsy_habitat\.tif$
 ^inst/extdata/rast_Apsy_resistance\.tif$
 ^inst/extdata/gbif_apsy_france\.csv$
+^CITATION\.cff$

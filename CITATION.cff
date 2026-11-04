@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "spacemodR: Wildlife Chemical Risk Mapping Through Food Webs"
+type: software
+version: 0.3.5
+date-released: 2026-10-14
+license: MIT
+authors:
+  - family-names: "Baudrot"
+    given-names: "Virgile"
+    affiliation: "Qonfluens"
+  - family-names: "Bariod"
+    given-names: "Léa"
+    affiliation: "Université de Franche-Comté"
+  - family-names: "Fritsch"
+    given-names: "Clémentine"
+    affiliation: "Université de Franche-Comté"
+  - family-names: "Scheifler"
+    given-names: "Renaud"
+    affiliation: "Université de Franche-Comté"
+  - family-names: "Devalloir"
+    given-names: "Quentin"
+    affiliation: "Qonfluens"
+repository-code: "https://github.com/Qonfluens/spacemodR"
+url: "https://qonfluens.github.io/spacemodR/"
+keywords:
+  - ecotoxicology
+  - ecological risk assessment
+  - food webs
+  - spatial modelling
+  - R
