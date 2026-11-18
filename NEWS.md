@@ -4,6 +4,12 @@
 
 * **Species occurrences from GBIF:** new function `get_gbif_data()`, which downloads the occurrence records of a species for a region of interest with the public GBIF search API (no account needed) and returns them as `sf` points.
 * New article "Species Occurrences (GBIF)", which compares the records of the wood mouse (*Apodemus sylvaticus*) with its habitat scores from EUNIS and OCS-GE.
+* **Pesticides in the air (PhytAtmo):** new functions `get_phytatmo()`, `get_phytatmo_sites()` and `get_phytatmo_substances()`, which read the national database of the measures of pesticides in the air made by the AASQA since 2002 (Atmo France, ODbL) for a region of interest, chosen substances and years. Atmo France has no API and publishes the data as large Excel files, so the package reads a cleaned copy hosted on Scaleway (one small file per site, cached locally). The conversion scripts are in `raw_data/build_phytatmo.sh`.
+* **Dispersal kernels:** `compute_kernel()` gains `family` and `options` (Gaussian, negative exponential, geometric, 2D Student `k2Dt`, inverse power law, Weibull, or any function of the distance) and `discretisation`: `"point"` (default, as before) or `"cell"` (mass of the kernel per cell, for kernels narrower than a cell). The default Gaussian kernel is unchanged.
+* **FFT dispersal:** `compute_dispersal()` and `dispersal()` gain `method = "fft"`, the same convolution computed by fast Fourier transform, much faster for large kernels. `method = "convolution"` now flips the kernel, so that both methods compute a true convolution (no change for symmetric kernels).
+* **Deposition over time:** new function `deposition()`, which computes the daily deposit of a substance emitted by source polygons (one row per emission in a table), dispersed by a kernel and degraded with a DT50 (one pool per DT50 value), with optional `loss` and `beta`. It returns a `SpatRaster` with one layer per date.
+* **Spray drift:** new functions `rautmann()` (Rautmann / FOCUS drift curve), `kernel_edge()` (deposit of a kernel at a distance from a field edge) and `fit_kernel()` (fit of a kernel to a drift curve).
+* New article "Spray Deposition over Time", which rebuilds the briskaR vignette *Herbicide deposition* (diflufenican on RPG plots, autumn 2015) with these tools. Its data are in `inst/extdata/rescape_*`.
 
 # spacemodR 0.3.5
 

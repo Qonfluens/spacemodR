@@ -11,11 +11,14 @@
 #' @param method Character. The dispersal method to use. Options are:
 #' \itemize{
 #'   \item \code{"convolution"} (default): Uses a moving window (kernel).
+#'   \item \code{"fft"}: Same convolution, computed by fast Fourier transform.
+#'     Much faster for large kernels (e.g. long-tailed drift kernels).
 #'   \item \code{"omniscape"}: Uses Circuit Theory (via Julia and Omniscape.jl).
 #' }
 #' @param method_option A list of parameters specific to the chosen method:
 #' \itemize{
-#'   \item For \code{"convolution"}: must contain \code{kernel} (a matrix).
+#'   \item For \code{"convolution"} and \code{"fft"}: must contain \code{kernel}
+#'     (a matrix, see \code{\link{compute_kernel}}).
 #'   \item For \code{"omniscape"}: must contain \code{resistance} (SpatRaster) and \code{radius} (numeric).
 #' }
 #'
@@ -63,9 +66,19 @@ dispersal <- function(spacemodel,
 #' Low-level function to apply spatial processing (Convolution or External algorithms)
 #' to a raster. It handles NA masking and method dispatch to Julia if necessary.
 #'
-#' @param x SpatRaster. Source layer to disperse.
-#' @param method Character. "convolution" or "omniscape" (placeholder).
-#' @param options List. Parameters (e.g., `kernel` for convolution).
+#' @details
+#' `"convolution"` and `"fft"` compute the same convolution of each layer of
+#' `x` with `options$kernel` (a matrix with an odd number of rows and columns,
+#' laid out like a raster). Cells outside the raster count as 0, so the mass
+#' dispersed beyond the edges is lost. `NA` cells of `x` count as 0 and stay
+#' `NA` in the output. `"convolution"` uses [terra::focal()], whose cost grows
+#' with the size of the kernel; `"fft"` uses [stats::fft()] on a zero-padded
+#' grid, whose cost does not depend on the kernel size: use it for kernels
+#' larger than about 20 x 20 cells.
+#'
+#' @param x SpatRaster. Source layer(s) to disperse.
+#' @param method Character. "convolution", "fft" or "omniscape".
+#' @param options List. Parameters (e.g., `kernel` for convolution and fft).
 #' @param mask SpatRaster (optional). A mask to apply after dispersion (e.g., maintain original NA structure).
 #'
 #' @return A \code{\link[terra]{SpatRaster}} object containing the dispersed values.
@@ -74,15 +87,25 @@ dispersal <- function(spacemodel,
 compute_dispersal <- function(x, method = "convolution", options = list(), mask = NULL) {
 
   # 1. Dispatch Method
-  if (method == "convolution") {
-    # --- CONVOLUTION (Terra) ---
-    if (is.null(options$kernel) || !is.matrix(options$kernel)) {
-      stop("Method 'convolution' requires a 'kernel' matrix in 'method_option'.")
+  if (method %in% c("convolution", "fft")) {
+    k <- options$kernel
+    if (is.null(k) || !is.matrix(k)) {
+      stop(sprintf("Method '%s' requires a 'kernel' matrix in 'method_option'.", method))
     }
+    if (nrow(k) %% 2 == 0 || ncol(k) %% 2 == 0) {
+      stop("The kernel must have an odd number of rows and columns.")
+    }
+  }
 
+  if (method == "fft") {
+    out <- .fft_dispersal(x, k)
+
+  } else if (method == "convolution") {
+    # --- CONVOLUTION (Terra) ---
+    # focal() computes a correlation: flip the kernel to get a convolution
     out <- terra::focal(
       x,
-      w = options$kernel,
+      w = k[nrow(k):1, ncol(k):1, drop = FALSE],
       fun = "sum",
       na.policy = "omit",
       fillvalue = 0,
@@ -104,6 +127,40 @@ compute_dispersal <- function(x, method = "convolution", options = list(), mask 
   }
 
   return(out)
+}
+
+#' Convolution of each layer of a raster with a kernel, by FFT
+#' @noRd
+.fft_dispersal <- function(x, kernel) {
+  nr <- terra::nrow(x); nc <- terra::ncol(x)
+  kr <- nrow(kernel); kc <- ncol(kernel)
+  # zero padding to avoid the wrap-around of the circular convolution
+  pr <- stats::nextn(nr + kr - 1); pc <- stats::nextn(nc + kc - 1)
+  pad <- function(m) {
+    out <- matrix(0, pr, pc)
+    out[seq_len(nrow(m)), seq_len(ncol(m))] <- m
+    out
+  }
+  fk <- stats::fft(pad(kernel))
+  rows <- (kr - 1) / 2 + seq_len(nr)
+  cols <- (kc - 1) / 2 + seq_len(nc)
+  positive <- all(kernel >= 0)
+
+  vals <- terra::values(x, mat = TRUE)   # one column per layer, cells by row
+  out_vals <- vals
+  for (i in seq_len(ncol(vals))) {
+    v <- vals[, i]
+    v[is.na(v)] <- 0
+    m <- matrix(v, nr, nc, byrow = TRUE)
+    conv <- Re(stats::fft(stats::fft(pad(m)) * fk, inverse = TRUE)) / (pr * pc)
+    conv <- conv[rows, cols, drop = FALSE]
+    if (positive && all(v >= 0)) conv[conv < 0] <- 0   # rounding errors of the FFT
+    out_vals[, i] <- as.vector(t(conv))
+  }
+  out_vals[is.na(vals)] <- NA
+  out <- terra::rast(x)
+  terra::values(out) <- out_vals
+  out
 }
 
 #' @section Using Omniscape (Julia):

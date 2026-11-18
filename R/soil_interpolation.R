@@ -2,12 +2,13 @@
 # Tools for soil interpolation: grid, covariates and kernel smoothing
 # ===============================
 
-#' Build a regular raster grid around sampling points
+#' Build a regular raster grid around sampling points or polygons
 #'
 #' @description
 #' Creates an empty `SpatRaster` covering the bounding box of `points`,
 #' enlarged by `margin` on each side, with square cells of size `res`. The
-#' extent is aligned on multiples of `res`.
+#' extent is aligned on multiples of `res`. It works for any spatial features
+#' (e.g. the plots of a landscape for [deposition()]).
 #'
 #' @param points An `sf` / `sfc` object (or any object accepted by
 #'   [sf::st_bbox()]) in a projected CRS (metres).

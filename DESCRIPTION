@@ -34,7 +34,8 @@ Imports:
     rstantools (>= 2.4.0),
     sf,
     terra,
-    tools
+    tools,
+    utils
 Encoding: UTF-8
 LazyData: true
 Suggests: 

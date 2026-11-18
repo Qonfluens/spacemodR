@@ -2,7 +2,7 @@
 % Please edit documentation in R/soil_interpolation.R
 \name{soil_grid}
 \alias{soil_grid}
-\title{Build a regular raster grid around sampling points}
+\title{Build a regular raster grid around sampling points or polygons}
 \usage{
 soil_grid(points, res = 25, margin = 1000)
 }
@@ -20,7 +20,8 @@ An empty `SpatRaster`.
 \description{
 Creates an empty `SpatRaster` covering the bounding box of `points`,
 enlarged by `margin` on each side, with square cells of size `res`. The
-extent is aligned on multiples of `res`.
+extent is aligned on multiples of `res`. It works for any spatial features
+(e.g. the plots of a landscape for [deposition()]).
 }
 \examples{
 data(soil_metaleurop)

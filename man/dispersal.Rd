@@ -20,12 +20,15 @@ dispersal(
 \item{method}{Character. The dispersal method to use. Options are:
 \itemize{
   \item \code{"convolution"} (default): Uses a moving window (kernel).
+  \item \code{"fft"}: Same convolution, computed by fast Fourier transform.
+    Much faster for large kernels (e.g. long-tailed drift kernels).
   \item \code{"omniscape"}: Uses Circuit Theory (via Julia and Omniscape.jl).
 }}
 
 \item{method_option}{A list of parameters specific to the chosen method:
 \itemize{
-  \item For \code{"convolution"}: must contain \code{kernel} (a matrix).
+  \item For \code{"convolution"} and \code{"fft"}: must contain \code{kernel}
+    (a matrix, see \code{\link{compute_kernel}}).
   \item For \code{"omniscape"}: must contain \code{resistance} (SpatRaster) and \code{radius} (numeric).
 }}
 }
