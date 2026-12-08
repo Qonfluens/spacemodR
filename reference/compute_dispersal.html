@@ -29,6 +29,7 @@ to a raster. It handles NA masking and method dispatch to Julia if necessary."><
     <li><a class="dropdown-item" href="../articles/core_Habitat.html">Habitat Layer</a></li>
     <li><a class="dropdown-item" href="../articles/core_Habitat_Sources.html">Habitat Data Sources (OCS-GE, EUNIS)</a></li>
     <li><a class="dropdown-item" href="../articles/core_Omniscape_Connectivity.html">Landscape Connectivity (Omniscape)</a></li>
+    <li><a class="dropdown-item" href="../articles/core_Spray_Deposition.html">Spray Deposition over Time</a></li>
     <li><a class="dropdown-item" href="../articles/core_GBIF_Occurrences.html">Species Occurrences (GBIF)</a></li>
     <li><a class="dropdown-item" href="../articles/core_Food_Intake.html">Food Intake</a></li>
   </ul></li>
@@ -74,15 +75,15 @@ to a raster. It handles NA masking and method dispatch to Julia if necessary.</p
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>SpatRaster. Source layer to disperse.</p></dd>
+<dd><p>SpatRaster. Source layer(s) to disperse.</p></dd>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
-<dd><p>Character. "convolution" or "omniscape" (placeholder).</p></dd>
+<dd><p>Character. "convolution", "fft" or "omniscape".</p></dd>
 
 
 <dt id="arg-options">options<a class="anchor" aria-label="anchor" href="#arg-options"></a></dt>
-<dd><p>List. Parameters (e.g., `kernel` for convolution).</p></dd>
+<dd><p>List. Parameters (e.g., `kernel` for convolution and fft).</p></dd>
 
 
 <dt id="arg-mask">mask<a class="anchor" aria-label="anchor" href="#arg-mask"></a></dt>
@@ -92,6 +93,17 @@ to a raster. It handles NA masking and method dispatch to Julia if necessary.</p
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">SpatRaster</a></code> object containing the dispersed values.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>`"convolution"` and `"fft"` compute the same convolution of each layer of
+`x` with `options$kernel` (a matrix with an odd number of rows and columns,
+laid out like a raster). Cells outside the raster count as 0, so the mass
+dispersed beyond the edges is lost. `NA` cells of `x` count as 0 and stay
+`NA` in the output. `"convolution"` uses [terra::focal()], whose cost grows
+with the size of the kernel; `"fft"` uses [stats::fft()] on a zero-padded
+grid, whose cost does not depend on the kernel size: use it for kernels
+larger than about 20 x 20 cells.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

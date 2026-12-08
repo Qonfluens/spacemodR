@@ -14,15 +14,15 @@ compute_dispersal(x, method = "convolution", options = list(), mask = NULL)
 
 - x:
 
-  SpatRaster. Source layer to disperse.
+  SpatRaster. Source layer(s) to disperse.
 
 - method:
 
-  Character. "convolution" or "omniscape" (placeholder).
+  Character. "convolution", "fft" or "omniscape".
 
 - options:
 
-  List. Parameters (e.g., \`kernel\` for convolution).
+  List. Parameters (e.g., \`kernel\` for convolution and fft).
 
 - mask:
 
@@ -34,3 +34,15 @@ compute_dispersal(x, method = "convolution", options = list(), mask = NULL)
 A
 [`SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
 object containing the dispersed values.
+
+## Details
+
+\`"convolution"\` and \`"fft"\` compute the same convolution of each
+layer of \`x\` with \`options\$kernel\` (a matrix with an odd number of
+rows and columns, laid out like a raster). Cells outside the raster
+count as 0, so the mass dispersed beyond the edges is lost. \`NA\` cells
+of \`x\` count as 0 and stay \`NA\` in the output. \`"convolution"\`
+uses \[terra::focal()\], whose cost grows with the size of the kernel;
+\`"fft"\` uses \[stats::fft()\] on a zero-padded grid, whose cost does
+not depend on the kernel size: use it for kernels larger than about 20 x
+20 cells.

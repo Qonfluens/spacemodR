@@ -31,6 +31,7 @@ the `spacemodel` class structure."></head><body>
     <li><a class="dropdown-item" href="../articles/core_Habitat.html">Habitat Layer</a></li>
     <li><a class="dropdown-item" href="../articles/core_Habitat_Sources.html">Habitat Data Sources (OCS-GE, EUNIS)</a></li>
     <li><a class="dropdown-item" href="../articles/core_Omniscape_Connectivity.html">Landscape Connectivity (Omniscape)</a></li>
+    <li><a class="dropdown-item" href="../articles/core_Spray_Deposition.html">Spray Deposition over Time</a></li>
     <li><a class="dropdown-item" href="../articles/core_GBIF_Occurrences.html">Species Occurrences (GBIF)</a></li>
     <li><a class="dropdown-item" href="../articles/core_Food_Intake.html">Food Intake</a></li>
   </ul></li>
@@ -92,12 +93,15 @@ the `spacemodel` class structure.</p>
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>Character. The dispersal method to use. Options are:</p><ul><li><p><code>"convolution"</code> (default): Uses a moving window (kernel).</p></li>
+<li><p><code>"fft"</code>: Same convolution, computed by fast Fourier transform.
+    Much faster for large kernels (e.g. long-tailed drift kernels).</p></li>
 <li><p><code>"omniscape"</code>: Uses Circuit Theory (via Julia and Omniscape.jl).</p></li>
 </ul></dd>
 
 
 <dt id="arg-method-option">method_option<a class="anchor" aria-label="anchor" href="#arg-method-option"></a></dt>
-<dd><p>A list of parameters specific to the chosen method:</p><ul><li><p>For <code>"convolution"</code>: must contain <code>kernel</code> (a matrix).</p></li>
+<dd><p>A list of parameters specific to the chosen method:</p><ul><li><p>For <code>"convolution"</code> and <code>"fft"</code>: must contain <code>kernel</code>
+    (a matrix, see <code><a href="compute_kernel.html">compute_kernel</a></code>).</p></li>
 <li><p>For <code>"omniscape"</code>: must contain <code>resistance</code> (SpatRaster) and <code>radius</code> (numeric).</p></li>
 </ul></dd>
 

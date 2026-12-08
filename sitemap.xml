@@ -11,6 +11,7 @@
 <url><loc>https://qonfluens.github.io/spacemodR/articles/core_Habitat_Sources.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/articles/core_Omniscape_Connectivity.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/articles/core_Soil_Kriging.html</loc></url>
+<url><loc>https://qonfluens.github.io/spacemodR/articles/core_Spray_Deposition.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/articles/index.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/articles/stats_Inference_Direct.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/articles/stats_Inference_Trophic.html</loc></url>
@@ -37,9 +38,11 @@
 <url><loc>https://qonfluens.github.io/spacemodR/reference/compute_kernel.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/compute_levels.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/cv_soil.html</loc></url>
+<url><loc>https://qonfluens.github.io/spacemodR/reference/deposition.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/dispersal.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/earthworm_cd.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/eunis_species_dict.html</loc></url>
+<url><loc>https://qonfluens.github.io/spacemodR/reference/fit_kernel.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/fit_soil_variogram.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/flux.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/get_departements_for_roi.html</loc></url>
@@ -53,6 +56,7 @@
 <url><loc>https://qonfluens.github.io/spacemodR/reference/index.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/is_cyclic.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/join_ocsge_species.html</loc></url>
+<url><loc>https://qonfluens.github.io/spacemodR/reference/kernel_edge.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/kernel_smooth_soil.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/krige_soil.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/load_raster_extdata.html</loc></url>
@@ -61,11 +65,13 @@
 <url><loc>https://qonfluens.github.io/spacemodR/reference/ocsge_metaleurop.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/ocsge_species_dict.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/ocsge_us_metaleurop.html</loc></url>
+<url><loc>https://qonfluens.github.io/spacemodR/reference/phytatmo.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/plot.habitat.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/plot.soil_vgm.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/plot.trophic_tbl.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/plot_species_habitat.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/raster_stack.html</loc></url>
+<url><loc>https://qonfluens.github.io/spacemodR/reference/rautmann.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/ref_eunis.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/ref_ocsge.html</loc></url>
 <url><loc>https://qonfluens.github.io/spacemodR/reference/ref_ocsge_eunis.html</loc></url>

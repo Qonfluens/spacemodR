@@ -31,15 +31,19 @@
 - [`compute_dispersal()`](https://qonfluens.github.io/spacemodR/reference/compute_dispersal.md)
   : Compute dispersal or spread map (Generic Engine)
 - [`compute_kernel()`](https://qonfluens.github.io/spacemodR/reference/compute_kernel.md)
-  : Create a 2D Gaussian motion kernel as a SpatRaster
+  : Create a 2D dispersal kernel as a matrix
 - [`cv_soil()`](https://qonfluens.github.io/spacemodR/reference/cv_soil.md)
   : Cross-validate a soil interpolation method
+- [`deposition()`](https://qonfluens.github.io/spacemodR/reference/deposition.md)
+  : Deposit of an emitted substance over time
 - [`dispersal()`](https://qonfluens.github.io/spacemodR/reference/dispersal.md)
   : Disperse a species or variable over the landscape
 - [`earthworm_cd`](https://qonfluens.github.io/spacemodR/reference/earthworm_cd.md)
   : Data concentration Cd Soil - Earthworm
 - [`eunis_species_dict`](https://qonfluens.github.io/spacemodR/reference/eunis_species_dict.md)
   : Species habitat dictionary for EUNIS Level 2 land cover classes
+- [`fit_kernel()`](https://qonfluens.github.io/spacemodR/reference/fit_kernel.md)
+  : Fit a dispersal kernel to a drift curve
 - [`fit_soil_variogram()`](https://qonfluens.github.io/spacemodR/reference/fit_soil_variogram.md)
   : Fit a variogram model to an empirical soil variogram
 - [`flux()`](https://qonfluens.github.io/spacemodR/reference/flux.md) :
@@ -65,6 +69,8 @@
   : Test if a directed graph is cyclic
 - [`join_ocsge_species()`](https://qonfluens.github.io/spacemodR/reference/join_ocsge_species.md)
   : Join OCSGE Spatial Data with Species Traits
+- [`kernel_edge()`](https://qonfluens.github.io/spacemodR/reference/kernel_edge.md)
+  : Deposit of a kernel at a distance from the edge of a field
 - [`kernel_smooth_soil()`](https://qonfluens.github.io/spacemodR/reference/kernel_smooth_soil.md)
   : Gaussian kernel smoothing of soil concentrations
 - [`krige_soil()`](https://qonfluens.github.io/spacemodR/reference/krige_soil.md)
@@ -81,6 +87,10 @@
   : Species habitat dictionary for OCS-GE land cover and land use
 - [`ocsge_us_metaleurop`](https://qonfluens.github.io/spacemodR/reference/ocsge_us_metaleurop.md)
   : OCS-GE land cover and land use of the Metaleurop site
+- [`get_phytatmo()`](https://qonfluens.github.io/spacemodR/reference/phytatmo.md)
+  [`get_phytatmo_sites()`](https://qonfluens.github.io/spacemodR/reference/phytatmo.md)
+  [`get_phytatmo_substances()`](https://qonfluens.github.io/spacemodR/reference/phytatmo.md)
+  : Measures of pesticides in the air (PhytAtmo)
 - [`plot(`*`<habitat>`*`)`](https://qonfluens.github.io/spacemodR/reference/plot.habitat.md)
   : Plot a Habitat object
 - [`plot(`*`<soil_vgm>`*`)`](https://qonfluens.github.io/spacemodR/reference/plot.soil_vgm.md)
@@ -91,6 +101,8 @@
   : Plot Habitat Suitability Maps from OCSGE Data
 - [`raster_stack()`](https://qonfluens.github.io/spacemodR/reference/raster_stack.md)
   : Create a RasterStack from a list of rasters and names
+- [`rautmann()`](https://qonfluens.github.io/spacemodR/reference/rautmann.md)
+  : Rautmann basic drift curve
 - [`ref_eunis`](https://qonfluens.github.io/spacemodR/reference/ref_eunis.md)
   : Nomenclature and render colors of EUNIS land cover classes
 - [`ref_ocsge`](https://qonfluens.github.io/spacemodR/reference/ref_ocsge.md)
@@ -102,7 +114,7 @@
 - [`sf_micromammals`](https://qonfluens.github.io/spacemodR/reference/sf_micromammals.md)
   : DataBase of collected MicroMammals species
 - [`soil_grid()`](https://qonfluens.github.io/spacemodR/reference/soil_grid.md)
-  : Build a regular raster grid around sampling points
+  : Build a regular raster grid around sampling points or polygons
 - [`soil_metaleurop`](https://qonfluens.github.io/spacemodR/reference/soil_metaleurop.md)
   : Soil metal concentrations sampled around the former Metaleurop
   smelter

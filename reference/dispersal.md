@@ -33,13 +33,18 @@ dispersal(
 
   - `"convolution"` (default): Uses a moving window (kernel).
 
+  - `"fft"`: Same convolution, computed by fast Fourier transform. Much
+    faster for large kernels (e.g. long-tailed drift kernels).
+
   - `"omniscape"`: Uses Circuit Theory (via Julia and Omniscape.jl).
 
 - method_option:
 
   A list of parameters specific to the chosen method:
 
-  - For `"convolution"`: must contain `kernel` (a matrix).
+  - For `"convolution"` and `"fft"`: must contain `kernel` (a matrix,
+    see
+    [`compute_kernel`](https://qonfluens.github.io/spacemodR/reference/compute_kernel.md)).
 
   - For `"omniscape"`: must contain `resistance` (SpatRaster) and
     `radius` (numeric).

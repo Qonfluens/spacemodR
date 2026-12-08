@@ -27,6 +27,7 @@
     <li><a class="dropdown-item" href="../articles/core_Habitat.html">Habitat Layer</a></li>
     <li><a class="dropdown-item" href="../articles/core_Habitat_Sources.html">Habitat Data Sources (OCS-GE, EUNIS)</a></li>
     <li><a class="dropdown-item" href="../articles/core_Omniscape_Connectivity.html">Landscape Connectivity (Omniscape)</a></li>
+    <li><a class="dropdown-item" href="../articles/core_Spray_Deposition.html">Spray Deposition over Time</a></li>
     <li><a class="dropdown-item" href="../articles/core_GBIF_Occurrences.html">Species Occurrences (GBIF)</a></li>
     <li><a class="dropdown-item" href="../articles/core_Food_Intake.html">Food Intake</a></li>
   </ul></li>
@@ -168,7 +169,7 @@
           <code><a href="compute_kernel.html">compute_kernel()</a></code>
 
         </dt>
-        <dd>Create a 2D Gaussian motion kernel as a SpatRaster</dd>
+        <dd>Create a 2D dispersal kernel as a matrix</dd>
 
         <dt>
 
@@ -176,6 +177,13 @@
 
         </dt>
         <dd>Cross-validate a soil interpolation method</dd>
+
+        <dt>
+
+          <code><a href="deposition.html">deposition()</a></code>
+
+        </dt>
+        <dd>Deposit of an emitted substance over time</dd>
 
         <dt>
 
@@ -197,6 +205,13 @@
 
         </dt>
         <dd>Species habitat dictionary for EUNIS Level 2 land cover classes</dd>
+
+        <dt>
+
+          <code><a href="fit_kernel.html">fit_kernel()</a></code>
+
+        </dt>
+        <dd>Fit a dispersal kernel to a drift curve</dd>
 
         <dt>
 
@@ -284,6 +299,13 @@
 
         <dt>
 
+          <code><a href="kernel_edge.html">kernel_edge()</a></code>
+
+        </dt>
+        <dd>Deposit of a kernel at a distance from the edge of a field</dd>
+
+        <dt>
+
           <code><a href="kernel_smooth_soil.html">kernel_smooth_soil()</a></code>
 
         </dt>
@@ -340,6 +362,13 @@
 
         <dt>
 
+          <code><a href="phytatmo.html">get_phytatmo()</a></code> <code><a href="phytatmo.html">get_phytatmo_sites()</a></code> <code><a href="phytatmo.html">get_phytatmo_substances()</a></code>
+
+        </dt>
+        <dd>Measures of pesticides in the air (PhytAtmo)</dd>
+
+        <dt>
+
           <code><a href="plot.habitat.html">plot(<i>&lt;habitat&gt;</i>)</a></code>
 
         </dt>
@@ -372,6 +401,13 @@
 
         </dt>
         <dd>Create a RasterStack from a list of rasters and names</dd>
+
+        <dt>
+
+          <code><a href="rautmann.html">rautmann()</a></code>
+
+        </dt>
+        <dd>Rautmann basic drift curve</dd>
 
         <dt>
 
@@ -413,7 +449,7 @@
           <code><a href="soil_grid.html">soil_grid()</a></code>
 
         </dt>
-        <dd>Build a regular raster grid around sampling points</dd>
+        <dd>Build a regular raster grid around sampling points or polygons</dd>
 
         <dt>
 

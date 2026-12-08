@@ -27,6 +27,7 @@
     <li><a class="dropdown-item" href="../articles/core_Habitat.html">Habitat Layer</a></li>
     <li><a class="dropdown-item" href="../articles/core_Habitat_Sources.html">Habitat Data Sources (OCS-GE, EUNIS)</a></li>
     <li><a class="dropdown-item" href="../articles/core_Omniscape_Connectivity.html">Landscape Connectivity (Omniscape)</a></li>
+    <li><a class="dropdown-item" href="../articles/core_Spray_Deposition.html">Spray Deposition over Time</a></li>
     <li><a class="dropdown-item" href="../articles/core_GBIF_Occurrences.html">Species Occurrences (GBIF)</a></li>
     <li><a class="dropdown-item" href="../articles/core_Food_Intake.html">Food Intake</a></li>
   </ul></li>
@@ -63,6 +64,17 @@
 <ul><li>
 <strong>Species occurrences from GBIF:</strong> new function <code><a href="../reference/get_gbif_data.html">get_gbif_data()</a></code>, which downloads the occurrence records of a species for a region of interest with the public GBIF search API (no account needed) and returns them as <code>sf</code> points.</li>
 <li>New article “Species Occurrences (GBIF)”, which compares the records of the wood mouse (<em>Apodemus sylvaticus</em>) with its habitat scores from EUNIS and OCS-GE.</li>
+<li>
+<strong>Pesticides in the air (PhytAtmo):</strong> new functions <code><a href="../reference/phytatmo.html">get_phytatmo()</a></code>, <code><a href="../reference/phytatmo.html">get_phytatmo_sites()</a></code> and <code><a href="../reference/phytatmo.html">get_phytatmo_substances()</a></code>, which read the national database of the measures of pesticides in the air made by the AASQA since 2002 (Atmo France, ODbL) for a region of interest, chosen substances and years. Atmo France has no API and publishes the data as large Excel files, so the package reads a cleaned copy hosted on Scaleway (one small file per site, cached locally). The conversion scripts are in <code>raw_data/build_phytatmo.sh</code>.</li>
+<li>
+<strong>Dispersal kernels:</strong> <code><a href="../reference/compute_kernel.html">compute_kernel()</a></code> gains <code>family</code> and <code>options</code> (Gaussian, negative exponential, geometric, 2D Student <code>k2Dt</code>, inverse power law, Weibull, or any function of the distance) and <code>discretisation</code>: <code>"point"</code> (default, as before) or <code>"cell"</code> (mass of the kernel per cell, for kernels narrower than a cell). The default Gaussian kernel is unchanged.</li>
+<li>
+<strong>FFT dispersal:</strong> <code><a href="../reference/compute_dispersal.html">compute_dispersal()</a></code> and <code><a href="../reference/dispersal.html">dispersal()</a></code> gain <code>method = "fft"</code>, the same convolution computed by fast Fourier transform, much faster for large kernels. <code>method = "convolution"</code> now flips the kernel, so that both methods compute a true convolution (no change for symmetric kernels).</li>
+<li>
+<strong>Deposition over time:</strong> new function <code><a href="../reference/deposition.html">deposition()</a></code>, which computes the daily deposit of a substance emitted by source polygons (one row per emission in a table), dispersed by a kernel and degraded with a DT50 (one pool per DT50 value), with optional <code>loss</code> and <code>beta</code>. It returns a <code>SpatRaster</code> with one layer per date.</li>
+<li>
+<strong>Spray drift:</strong> new functions <code><a href="../reference/rautmann.html">rautmann()</a></code> (Rautmann / FOCUS drift curve), <code><a href="../reference/kernel_edge.html">kernel_edge()</a></code> (deposit of a kernel at a distance from a field edge) and <code><a href="../reference/fit_kernel.html">fit_kernel()</a></code> (fit of a kernel to a drift curve).</li>
+<li>New article “Spray Deposition over Time”, which rebuilds the briskaR vignette <em>Herbicide deposition</em> (diflufenican on RPG plots, autumn 2015) with these tools. Its data are in <code>inst/extdata/rescape_*</code>.</li>
 </ul></div>
 </div>
     <div class="section level2">

@@ -85,7 +85,6 @@ solution is a finer `ground_raster`.
 
 ``` r
 library(terra)
-#> terra 1.9.50
 library(sf)
 
 # Create a dummy reference raster

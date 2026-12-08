@@ -1,8 +1,9 @@
-# Build a regular raster grid around sampling points
+# Build a regular raster grid around sampling points or polygons
 
 Creates an empty \`SpatRaster\` covering the bounding box of \`points\`,
 enlarged by \`margin\` on each side, with square cells of size \`res\`.
-The extent is aligned on multiples of \`res\`.
+The extent is aligned on multiples of \`res\`. It works for any spatial
+features (e.g. the plots of a landscape for \[deposition()\]).
 
 ## Usage
 
