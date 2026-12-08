@@ -32,3 +32,5 @@
 ^inst/extdata/rast_Apsy_resistance\.tif$
 ^inst/extdata/gbif_apsy_france\.csv$
 ^CITATION\.cff$
+^inst/extdata/rescape_landscape\.gpkg$
+^inst/extdata/rescape_diflufenican\.csv$
