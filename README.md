@@ -1,4 +1,4 @@
-# spacemodR
+# spacemodR <img src="logo.svg" align="right" height="139" alt="spacemodR logo: a stack of rasters linked by a trophic graph" />
 
 [![Documentation](https://img.shields.io/badge/documentation-online-blue.svg)](https://qonfluens.github.io/spacemodR/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

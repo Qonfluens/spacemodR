@@ -34,3 +34,5 @@
 ^CITATION\.cff$
 ^inst/extdata/rescape_landscape\.gpkg$
 ^inst/extdata/rescape_diflufenican\.csv$
+^logo\.svg$
+^logo\.png$
