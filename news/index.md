@@ -1,6 +1,43 @@
 # Changelog
 
-## spacemodR (development version)
+## spacemodR 0.4.0
+
+### Breaking changes
+
+- **Missing cells in the kernel window:**
+  [`compute_dispersal()`](https://qonfluens.github.io/spacemodR/reference/compute_dispersal.md),
+  [`dispersal()`](https://qonfluens.github.io/spacemodR/reference/dispersal.md)
+  and
+  [`transfer()`](https://qonfluens.github.io/spacemodR/reference/transfer.md)
+  gain `na_rule`, which says how missing cells (`NA`, e.g. non-habitat)
+  inside the kernel window count. Before, `method = "convolution"` gave
+  `NA` to every cell whose window held an `NA` cell (the
+  [`terra::focal()`](https://rspatial.github.io/terra/reference/focal.html)
+  default), which removed every cell closer than half a kernel to a
+  non-habitat cell (52% of the habitat of `sp22` in the Tutorial with a
+  3 x 3 kernel), while `method = "fft"` counted them as 0. The defaults
+  are now:
+  - `"zero"` in
+    [`compute_dispersal()`](https://qonfluens.github.io/spacemodR/reference/compute_dispersal.md)
+    and
+    [`dispersal()`](https://qonfluens.github.io/spacemodR/reference/dispersal.md):
+    `NA` cells count as 0, like the cells outside the raster, and stay
+    `NA` in the output. `"convolution"` and `"fft"` now give the same
+    result.
+  - `"renormalize"` in
+    [`transfer()`](https://qonfluens.github.io/spacemodR/reference/transfer.md):
+    when a consumer looks for food, the sum is divided by the weight of
+    its kernel on the cells it can reach (not `NA`, inside the raster),
+    so its exposure is the kernel-weighted mean of the food on its
+    reachable range. The habitat spread by
+    `exposure_weighting = "diffuse"` uses `"zero"`.
+  - `na_rule = "window"` gives back the former results of
+    `"convolution"`.
+
+  Results change near non-habitat cells and near the edges of the raster
+  (for
+  [`transfer()`](https://qonfluens.github.io/spacemodR/reference/transfer.md)):
+  cells that were `NA` now have a value.
 
 ### New Features & Improvements
 

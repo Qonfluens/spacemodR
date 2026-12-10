@@ -19,12 +19,12 @@ Source:
 
 Baudrot V, Bariod L, Fritsch C, Scheifler R, Devalloir Q (2026).
 *spacemodR: Wildlife Chemical Risk Mapping Through Food Webs*. R package
-version 0.3.5, <https://github.com/Qonfluens/spacemodR>.
+version 0.4.0, <https://github.com/Qonfluens/spacemodR>.
 
     @Manual{,
       title = {spacemodR: Wildlife Chemical Risk Mapping Through Food Webs},
       author = {Virgile Baudrot and Léa Bariod and Clémentine Fritsch and Renaud Scheifler and Quentin Devalloir},
       year = {2026},
-      note = {R package version 0.3.5},
+      note = {R package version 0.4.0},
       url = {https://github.com/Qonfluens/spacemodR},
     }

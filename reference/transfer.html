@@ -9,7 +9,7 @@ lower to higher trophic levels using spatial spreading and flux functions."><met
 
     <a class="navbar-brand me-2" href="../index.html">spacemodR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,8 @@ lower to higher trophic levels using spatial spreading and flux functions."><met
   <ul class="dropdown-menu" aria-labelledby="dropdown--example-zoo"><li><a class="dropdown-item" href="../articles/zoo_ecossl.html">Eco-SSL</a></li>
     <li><a class="dropdown-item" href="../articles/zoo_Soil_Target.html">Spatial Soil-Target Transfer</a></li>
     <li><a class="dropdown-item" href="../articles/zoo_Berisp_full.html">Spatial Trophic Transfer (Berisp-like)</a></li>
+    <li><a class="dropdown-item" href="../articles/zoo_diflufenican_smallmammal.html">Small Mammal Exposure to Diflufenican</a></li>
+    <li><a class="dropdown-item" href="../articles/zoo_pesticide_deposition_1m.html">Deposit of Four Pesticides at 1 m</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
@@ -71,6 +73,7 @@ lower to higher trophic levels using spatial spreading and flux functions.</p>
 <span>  <span class="va">kernels</span>,</span>
 <span>  fluxes <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  exposure_weighting <span class="op">=</span> <span class="st">"local"</span>,</span>
+<span>  na_rule <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"renormalize"</span>, <span class="st">"zero"</span>, <span class="st">"window"</span><span class="op">)</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -105,6 +108,17 @@ based on the predator's presence. Options are:</p><ul><li><p><code>"local"</code
 <li><p><code>"potential"</code>: No weighting. Returns the pure environmental offer (potential exposure)
   regardless of the predator's density. Useful for identifying risk hotspots.</p></li>
 </ul></dd>
+
+
+<dt id="arg-na-rule">na_rule<a class="anchor" aria-label="anchor" href="#arg-na-rule"></a></dt>
+<dd><p>Character. How missing cells (`NA`, non-habitat of the
+consumer) inside its kernel count when the consumer searches for food:
+`"renormalize"` (default) takes the kernel-weighted mean of the food on
+the cells it can reach; `"zero"` counts them as 0; `"window"` gives `NA`
+to any cell whose window holds an `NA` cell (the rule before spacemodR
+0.4.0). See [compute_dispersal()]. With `exposure_weighting = "diffuse"`,
+the habitat is spread with `"zero"`, or `"window"` when `na_rule` is
+`"window"`.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>

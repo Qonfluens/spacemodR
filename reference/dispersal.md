@@ -12,7 +12,8 @@ dispersal(
   spacemodel,
   layer = 1,
   method = "convolution",
-  method_option = list()
+  method_option = list(),
+  na_rule = c("zero", "window", "renormalize")
 )
 ```
 
@@ -48,6 +49,13 @@ dispersal(
 
   - For `"omniscape"`: must contain `resistance` (SpatRaster) and
     `radius` (numeric).
+
+- na_rule:
+
+  Character. How missing cells (\`NA\`, e.g. non-habitat) inside the
+  kernel window are handled by \`"convolution"\` and \`"fft"\`:
+  \`"zero"\` (default), \`"window"\` or \`"renormalize"\`. See
+  \[compute_dispersal()\].
 
 ## Value
 

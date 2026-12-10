@@ -440,6 +440,11 @@ spcmdl_dispersal <- spcmdl_habitat |>
   dispersal("sp22", method = "convolution", method_option = list(kernel = k_sp22))
 ```
 
+Non-habitat pixels (`NA`) inside the kernel count as 0
+(`na_rule = "zero"`, the default): a pixel next to a non-habitat pixel
+keeps a value, and what the kernel puts on non-habitat is lost, like
+what goes beyond the edges of the raster. Non-habitat pixels stay `NA`.
+
 ``` r
 
 color_dispersal <- colorRampPalette(c("white", "#166C9E"))(255)
@@ -511,6 +516,13 @@ test_fluxes <- flux(spcmdl_dispersal, default = 1) |>
 
 spcmdl_transfer <- transfer(spcmdl_dispersal, kernels, test_fluxes)
 ```
+
+A consumer only feeds on the pixels of its habitat. By default
+(`na_rule = "renormalize"`), its exposure is the mean of the food around
+it, weighted by its kernel, over the pixels it can reach: the
+non-habitat pixels of its kernel are left out of the weights. With
+`na_rule = "window"`, any pixel whose kernel touches a non-habitat pixel
+becomes `NA` (the rule before spacemodR 0.4.0).
 
 ``` r
 

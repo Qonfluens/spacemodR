@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">spacemodR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,6 +41,8 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown--example-zoo"><li><a class="dropdown-item" href="../articles/zoo_ecossl.html">Eco-SSL</a></li>
     <li><a class="dropdown-item" href="../articles/zoo_Soil_Target.html">Spatial Soil-Target Transfer</a></li>
     <li><a class="dropdown-item" href="../articles/zoo_Berisp_full.html">Spatial Trophic Transfer (Berisp-like)</a></li>
+    <li><a class="dropdown-item" href="../articles/zoo_diflufenican_smallmammal.html">Small Mammal Exposure to Diflufenican</a></li>
+    <li><a class="dropdown-item" href="../articles/zoo_pesticide_deposition_1m.html">Deposit of Four Pesticides at 1 m</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
@@ -57,9 +59,22 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="spacemodr-development-version">spacemodR (development version)<a class="anchor" aria-label="anchor" href="#spacemodr-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.4.0" id="spacemodr-040">spacemodR 0.4.0<a class="anchor" aria-label="anchor" href="#spacemodr-040"></a></h2>
 <div class="section level3">
-<h3 id="new-features--improvements-development-version">New Features &amp; Improvements<a class="anchor" aria-label="anchor" href="#new-features--improvements-development-version"></a></h3>
+<h3 id="breaking-changes-0-4-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-4-0"></a></h3>
+<ul><li>
+<strong>Missing cells in the kernel window:</strong> <code><a href="../reference/compute_dispersal.html">compute_dispersal()</a></code>, <code><a href="../reference/dispersal.html">dispersal()</a></code> and <code><a href="../reference/transfer.html">transfer()</a></code> gain <code>na_rule</code>, which says how missing cells (<code>NA</code>, e.g. non-habitat) inside the kernel window count. Before, <code>method = "convolution"</code> gave <code>NA</code> to every cell whose window held an <code>NA</code> cell (the <code><a href="https://rspatial.github.io/terra/reference/focal.html" class="external-link">terra::focal()</a></code> default), which removed every cell closer than half a kernel to a non-habitat cell (52% of the habitat of <code>sp22</code> in the Tutorial with a 3 x 3 kernel), while <code>method = "fft"</code> counted them as 0. The defaults are now:
+<ul><li>
+<code>"zero"</code> in <code><a href="../reference/compute_dispersal.html">compute_dispersal()</a></code> and <code><a href="../reference/dispersal.html">dispersal()</a></code>: <code>NA</code> cells count as 0, like the cells outside the raster, and stay <code>NA</code> in the output. <code>"convolution"</code> and <code>"fft"</code> now give the same result.</li>
+<li>
+<code>"renormalize"</code> in <code><a href="../reference/transfer.html">transfer()</a></code>: when a consumer looks for food, the sum is divided by the weight of its kernel on the cells it can reach (not <code>NA</code>, inside the raster), so its exposure is the kernel-weighted mean of the food on its reachable range. The habitat spread by <code>exposure_weighting = "diffuse"</code> uses <code>"zero"</code>.</li>
+<li>
+<code>na_rule = "window"</code> gives back the former results of <code>"convolution"</code>.</li>
+</ul>
+Results change near non-habitat cells and near the edges of the raster (for <code><a href="../reference/transfer.html">transfer()</a></code>): cells that were <code>NA</code> now have a value.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features--improvements-0-4-0">New Features &amp; Improvements<a class="anchor" aria-label="anchor" href="#new-features--improvements-0-4-0"></a></h3>
 <ul><li>
 <strong>Species occurrences from GBIF:</strong> new function <code><a href="../reference/get_gbif_data.html">get_gbif_data()</a></code>, which downloads the occurrence records of a species for a region of interest with the public GBIF search API (no account needed) and returns them as <code>sf</code> points.</li>
 <li>New article “Species Occurrences (GBIF)”, which compares the records of the wood mouse (<em>Apodemus sylvaticus</em>) with its habitat scores from EUNIS and OCS-GE.</li>
@@ -76,7 +91,7 @@
 <li>New article “Spray Deposition over Time”, which rebuilds the briskaR vignette <em>Herbicide deposition</em> (diflufenican on RPG plots, autumn 2015) with these tools. Its data are in <code>inst/extdata/rescape_*</code>.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-0-4-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-4-0"></a></h3>
 <ul><li>
 <strong><code>spacemodel</code> is now a class:</strong> <code><a href="../reference/spacemodel.html">spacemodel()</a></code> returns an object of the S4 class <code>spacemodel</code>, which extends <code>SpatRaster</code>, so every terra function still works on it. Printing it lists the layers with their trophic level, and <code>plot(model, graph = TRUE)</code> draws the food web (the former <code>print</code> and <code>plot</code> methods were never called). The check of the layer names now also rejects duplicated names and names missing from the food web.</li>
 <li>

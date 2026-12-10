@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">spacemodR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,6 +61,8 @@
 <li><a class="dropdown-item" href="../articles/zoo_ecossl.html">Eco-SSL</a></li>
     <li><a class="dropdown-item" href="../articles/zoo_Soil_Target.html">Spatial Soil-Target Transfer</a></li>
     <li><a class="dropdown-item" href="../articles/zoo_Berisp_full.html">Spatial Trophic Transfer (Berisp-like)</a></li>
+    <li><a class="dropdown-item" href="../articles/zoo_diflufenican_smallmammal.html">Small Mammal Exposure to Diflufenican</a></li>
+    <li><a class="dropdown-item" href="../articles/zoo_pesticide_deposition_1m.html">Deposit of Four Pesticides at 1 m</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
@@ -442,6 +444,11 @@ deviations covered on each side (<code>size_std</code>).</p>
 <span>  <span class="fu"><a href="../reference/dispersal.html">dispersal</a></span><span class="op">(</span><span class="st">"sp10"</span>, method <span class="op">=</span> <span class="st">"convolution"</span>, method_option <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>kernel <span class="op">=</span> <span class="va">k_sp10</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/dispersal.html">dispersal</a></span><span class="op">(</span><span class="st">"sp12"</span>, method <span class="op">=</span> <span class="st">"convolution"</span>, method_option <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>kernel <span class="op">=</span> <span class="va">k_sp12</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/dispersal.html">dispersal</a></span><span class="op">(</span><span class="st">"sp22"</span>, method <span class="op">=</span> <span class="st">"convolution"</span>, method_option <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>kernel <span class="op">=</span> <span class="va">k_sp22</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Non-habitat pixels (<code>NA</code>) inside the kernel count as 0
+(<code>na_rule = "zero"</code>, the default): a pixel next to a
+non-habitat pixel keeps a value, and what the kernel puts on non-habitat
+is lost, like what goes beyond the edges of the raster. Non-habitat
+pixels stay <code>NA</code>.</p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">color_dispersal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/colorRamp.html" class="external-link">colorRampPalette</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"#166C9E"</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="fl">255</span><span class="op">)</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">spcmdl_dispersal</span>, col <span class="op">=</span> <span class="va">color_dispersal</span><span class="op">)</span></span></code></pre></div>
@@ -493,6 +500,13 @@ replaces a rule given with <code>to</code> only.</p>
 <span>  <span class="fu"><a href="../reference/add_flux.html">add_flux</a></span><span class="op">(</span>to <span class="op">=</span> <span class="st">"sp22"</span>, value <span class="op">=</span> <span class="op">~</span> <span class="va">x</span><span class="op">^</span><span class="fl">0.1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">spcmdl_transfer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/transfer.html">transfer</a></span><span class="op">(</span><span class="va">spcmdl_dispersal</span>, <span class="va">kernels</span>, <span class="va">test_fluxes</span><span class="op">)</span></span></code></pre></div>
+<p>A consumer only feeds on the pixels of its habitat. By default
+(<code>na_rule = "renormalize"</code>), its exposure is the mean of the
+food around it, weighted by its kernel, over the pixels it can reach:
+the non-habitat pixels of its kernel are left out of the weights. With
+<code>na_rule = "window"</code>, any pixel whose kernel touches a
+non-habitat pixel becomes <code>NA</code> (the rule before spacemodR
+0.4.0).</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">color_transfer</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/colorRamp.html" class="external-link">colorRampPalette</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"#A33D0A"</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="fl">255</span><span class="op">)</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">spcmdl_transfer</span>, col <span class="op">=</span> <span class="va">color_transfer</span><span class="op">)</span></span></code></pre></div>

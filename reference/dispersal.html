@@ -11,7 +11,7 @@ the `spacemodel` class structure."><meta property="og:image" content="https://qo
 
     <a class="navbar-brand me-2" href="../index.html">spacemodR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,8 @@ the `spacemodel` class structure."><meta property="og:image" content="https://qo
   <ul class="dropdown-menu" aria-labelledby="dropdown--example-zoo"><li><a class="dropdown-item" href="../articles/zoo_ecossl.html">Eco-SSL</a></li>
     <li><a class="dropdown-item" href="../articles/zoo_Soil_Target.html">Spatial Soil-Target Transfer</a></li>
     <li><a class="dropdown-item" href="../articles/zoo_Berisp_full.html">Spatial Trophic Transfer (Berisp-like)</a></li>
+    <li><a class="dropdown-item" href="../articles/zoo_diflufenican_smallmammal.html">Small Mammal Exposure to Diflufenican</a></li>
+    <li><a class="dropdown-item" href="../articles/zoo_pesticide_deposition_1m.html">Deposit of Four Pesticides at 1 m</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
@@ -73,7 +75,8 @@ the `spacemodel` class structure.</p>
 <span>  <span class="va">spacemodel</span>,</span>
 <span>  layer <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"convolution"</span>,</span>
-<span>  method_option <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  method_option <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  na_rule <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"zero"</span>, <span class="st">"window"</span>, <span class="st">"renormalize"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -103,6 +106,12 @@ the `spacemodel` class structure.</p>
     (a matrix, see <code><a href="compute_kernel.html">compute_kernel</a></code>).</p></li>
 <li><p>For <code>"omniscape"</code>: must contain <code>resistance</code> (SpatRaster) and <code>radius</code> (numeric).</p></li>
 </ul></dd>
+
+
+<dt id="arg-na-rule">na_rule<a class="anchor" aria-label="anchor" href="#arg-na-rule"></a></dt>
+<dd><p>Character. How missing cells (`NA`, e.g. non-habitat) inside
+the kernel window are handled by `"convolution"` and `"fft"`: `"zero"`
+(default), `"window"` or `"renormalize"`. See [compute_dispersal()].</p></dd>
 
 </dl></div>
     <div class="section level2">
