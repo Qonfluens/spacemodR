@@ -434,7 +434,7 @@ dep
 #> max values  :          0,          0,          0,          0,          0,          0, ...
 #> time (days) : 2015-10-01 to 2016-04-30 (213 steps)
 time_deposition[["elapsed"]]           # seconds
-#> [1] 3.846
+#> [1] 3.917
 ```
 
 `loss` (a fraction lost at each step, e.g. wash-off by rain) and `beta`
@@ -739,7 +739,7 @@ time_zoom <- system.time(
                        dates = dates_zoom, dt50 = "dt50_soil_days")
 )
 time_zoom[["elapsed"]]                  # seconds
-#> [1] 0.571
+#> [1] 0.456
 ```
 
 The same square on 31 December 2015, with 20 m and 1 m cells, in

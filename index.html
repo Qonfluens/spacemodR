@@ -12,6 +12,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Wildlife Chemical Risk Mapping Through Food Webs">
 <meta name="description" content="A workflow to map the risk of chemicals for wildlife: habitat, food web, dispersal, exposure and risk. Starting from a raster of chemical concentrations in the environment (e.g., metals in soil, pesticides in fields), the package builds habitat layers for a set of species, organises them in a directed acyclic graph representing a food web, and propagates the flow of elements (e.g., food, energy, chemicals) along its links. It also provides soil interpolation by kriging, dispersal by kernel convolution or by circuit theory (through the optional Julia package Omniscape), land cover retrieval for France (OCS-GE) and Europe (EUNIS), and Bayesian calibration of transfer models with Stan.">
 <meta property="og:description" content="A workflow to map the risk of chemicals for wildlife: habitat, food web, dispersal, exposure and risk. Starting from a raster of chemical concentrations in the environment (e.g., metals in soil, pesticides in fields), the package builds habitat layers for a set of species, organises them in a directed acyclic graph representing a food web, and propagates the flow of elements (e.g., food, energy, chemicals) along its links. It also provides soil interpolation by kriging, dispersal by kernel convolution or by circuit theory (through the optional Julia package Omniscape), land cover retrieval for France (OCS-GE) and Europe (EUNIS), and Bayesian calibration of transfer models with Stan.">
+<meta property="og:image" content="https://qonfluens.github.io/spacemodR/logo.svg">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -78,8 +79,10 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="spacemodr">spacemodR<a class="anchor" aria-label="anchor" href="#spacemodr"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.svg" class="logo" alt=""><h1 id="spacemodr-">spacemodR <a class="anchor" aria-label="anchor" href="#spacemodr-"></a>
+</h1>
+</div>
 <p><a href="https://qonfluens.github.io/spacemodR/"><img src="https://img.shields.io/badge/documentation-online-blue.svg" alt="Documentation"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a></p>
 <p><strong>Wildlife chemical risk mapping through food webs</strong></p>
 <p><code>spacemodR</code> is an R package to map the risk of chemicals for wildlife, such as metals in soil or pesticides in fields. It starts from a map of chemical concentrations and follows the chemical through the food web, taking into account where each species lives and how it moves. The result is a set of maps: habitat, exposure and risk for each species.</p>
