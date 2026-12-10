@@ -72,7 +72,7 @@
       yw_ppc[i] = normal_rng(b0w + b1w * xw[i], sw);
     }
     for (i in 1:Nh) {
-      ypl_[i] = normal_rng(b0w + b1w * xh[i], sp);
+      ypl_[i] = normal_rng(b0p + b1p * xh[i], sp);
       yh_ppc[i] = normal_rng(b0m + b1m * ypl_[i] + b0h, sm);
     }
     for (i in 1:Ni) {
