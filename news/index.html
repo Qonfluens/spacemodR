@@ -76,6 +76,14 @@
 <strong>Spray drift:</strong> new functions <code><a href="../reference/rautmann.html">rautmann()</a></code> (Rautmann / FOCUS drift curve), <code><a href="../reference/kernel_edge.html">kernel_edge()</a></code> (deposit of a kernel at a distance from a field edge) and <code><a href="../reference/fit_kernel.html">fit_kernel()</a></code> (fit of a kernel to a drift curve).</li>
 <li>New article “Spray Deposition over Time”, which rebuilds the briskaR vignette <em>Herbicide deposition</em> (diflufenican on RPG plots, autumn 2015) with these tools. Its data are in <code>inst/extdata/rescape_*</code>.</li>
 </ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>
+<strong><code>spacemodel</code> is now a class:</strong> <code><a href="../reference/spacemodel.html">spacemodel()</a></code> returns an object of the S4 class <code>spacemodel</code>, which extends <code>SpatRaster</code>, so every terra function still works on it. Printing it lists the layers with their trophic level, and <code>plot(model, graph = TRUE)</code> draws the food web (the former <code>print</code> and <code>plot</code> methods were never called). The check of the layer names now also rejects duplicated names and names missing from the food web.</li>
+<li>
+<code><a href="../reference/get_departements_for_roi.html">get_departements_for_roi()</a></code> accepts an <code>sfc</code> (as in its example) and uses all the geometries of the region of interest, not only the first one.</li>
+<li>Trophic Stan model: the posterior predictive check of herbivores (<code>ypl_</code>, <code>yh_ppc</code>) used the earthworm regression instead of the plant regression. The fit itself was not affected.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.5" id="spacemodr-035">spacemodR 0.3.5<a class="anchor" aria-label="anchor" href="#spacemodr-035"></a></h2><p class="text-muted">CRAN release: 2026-10-12</p>

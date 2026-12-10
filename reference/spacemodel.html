@@ -70,7 +70,13 @@ used for modelling.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">spacemodel</span><span class="op">(</span><span class="va">raster_stack</span>, <span class="va">trophic_tbl</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">spacemodel</span><span class="op">(</span><span class="va">raster_stack</span>, <span class="va">trophic_tbl</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'spacemodel'</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/methods/show.html" class="external-link">show</a></span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'spacemodel,missing'</span></span>
+<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, graph <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -86,13 +92,37 @@ the spatial distribution of the species or groups.</p></dd>
 <dd><p>An object of class <code>trophic_tbl</code> containing the
 ecological parameters and properties of the species.</p></dd>
 
+
+<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
+<dd><p>A <code>spacemodel</code>.</p></dd>
+
+
+<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>A <code>spacemodel</code>.</p></dd>
+
+
+<dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
+<dd><p>Missing: all layers are plotted, as for a <code>SpatRaster</code>.</p></dd>
+
+
+<dt id="arg-graph">graph<a class="anchor" aria-label="anchor" href="#arg-graph"></a></dt>
+<dd><p>Logical. <code>TRUE</code> to draw the food web instead of the layers.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Passed to <code><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot()</a></code> of the food web or of the raster.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">SpatRaster</a></code> object with the following additional attributes:</p><ul><li><p><code>trophic_tbl</code>: The <code>trophic_tbl</code> object passed as input.</p></li>
-<li><p><code>spacemodel</code>: A logical flag set to <code>TRUE</code>, indicating this raster
-  is part of a spacemodel.</p></li>
-</ul></div>
+    <p>An object of class <code>spacemodel</code>: a <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">SpatRaster</a></code>
+(every terra function works on it) with the following additional attributes:</p><ul><li><p><code>trophic_tbl</code>: The <code>trophic_tbl</code> object passed as input.</p></li>
+<li><p><code>spacemodel</code>: A logical flag set to <code>TRUE</code>, kept for
+  compatibility with code written for earlier versions.</p></li>
+</ul><p>Printing it shows the layers with their trophic level, then the raster.
+<code>plot(x, graph = TRUE)</code> draws the food web; <code>plot(x)</code> and
+<code>plot(x, y)</code> plot the layers as for any <code>SpatRaster</code>.</p>
+    </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The function performs several checks to ensure data consistency:</p><ul><li><p>Verifies that <code>raster_stack</code> is a <code>SpatRaster</code>.</p></li>
@@ -105,6 +135,30 @@ ecological parameters and properties of the species.</p></dd>
     <div class="dont-index"><p><code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></code>, <code>trophic_tbl</code></p></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span>nrows <span class="op">=</span> <span class="fl">10</span>, ncols <span class="op">=</span> <span class="fl">10</span>, nlyrs <span class="op">=</span> <span class="fl">2</span>, vals <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"soil"</span>, <span class="st">"plant"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">web</span> <span class="op">&lt;-</span> <span class="fu"><a href="trophic.html">trophic</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="add_link.html">add_link</a></span><span class="op">(</span><span class="st">"soil"</span>, <span class="st">"plant"</span>, <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">spacemodel</span><span class="op">(</span><span class="va">r</span>, <span class="va">web</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">model</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> spacemodel: 2 layers, trophic level in brackets</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   soil (1), plant (2)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> class       : SpatRaster</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> size        : 10, 10, 2  (nrow, ncol, nlyr)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> resolution  : 36, 18  (x, y)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> extent      : -180, 180, -90, 90  (xmin, xmax, ymin, ymax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> coord. ref. : lon/lat WGS 84 (CRS84) (OGC:CRS84)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> source(s)   : memory</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> names       :     soil,    plant</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> min values  : 0.001315, 0.005728</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> max values  :  0.99066, 0.999931</span>
+<span class="r-in"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">model</span>, graph <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

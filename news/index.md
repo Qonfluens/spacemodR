@@ -56,6 +56,23 @@
   autumn 2015) with these tools. Its data are in
   `inst/extdata/rescape_*`.
 
+### Bug fixes
+
+- **`spacemodel` is now a class:**
+  [`spacemodel()`](https://qonfluens.github.io/spacemodR/reference/spacemodel.md)
+  returns an object of the S4 class `spacemodel`, which extends
+  `SpatRaster`, so every terra function still works on it. Printing it
+  lists the layers with their trophic level, and
+  `plot(model, graph = TRUE)` draws the food web (the former `print` and
+  `plot` methods were never called). The check of the layer names now
+  also rejects duplicated names and names missing from the food web.
+- [`get_departements_for_roi()`](https://qonfluens.github.io/spacemodR/reference/get_departements_for_roi.md)
+  accepts an `sfc` (as in its example) and uses all the geometries of
+  the region of interest, not only the first one.
+- Trophic Stan model: the posterior predictive check of herbivores
+  (`ypl_`, `yh_ppc`) used the earthworm regression instead of the plant
+  regression. The fit itself was not affected.
+
 ## spacemodR 0.3.5
 
 CRAN release: 2026-10-12

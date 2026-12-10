@@ -14,7 +14,7 @@ get_departements_for_roi(roi)
 - roi:
 
   A spatial object of type \`sf\` or \`sfc\` representing the region of
-  interest. Use only the first geometry (polygon).
+  interest, with a CRS. All its geometries are used (their union).
 
 ## Value
 

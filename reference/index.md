@@ -128,6 +128,8 @@
   [`spacemodR`](https://qonfluens.github.io/spacemodR/reference/spacemodR-package.md)
   : spacemodR: Wildlife Chemical Risk Mapping Through Food Webs
 - [`spacemodel()`](https://qonfluens.github.io/spacemodR/reference/spacemodel.md)
+  [`show(`*`<spacemodel>`*`)`](https://qonfluens.github.io/spacemodR/reference/spacemodel.md)
+  [`plot(`*`<spacemodel>`*`,`*`<missing>`*`)`](https://qonfluens.github.io/spacemodR/reference/spacemodel.md)
   : Create a spacemodel object
 - [`` `[`( ``*`<trophic_tbl>`*`)`](https://qonfluens.github.io/spacemodR/reference/sub-.trophic_tbl.md)
   : Subset method for trophic_tbl

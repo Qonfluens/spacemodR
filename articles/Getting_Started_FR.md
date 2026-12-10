@@ -205,6 +205,9 @@ pour garantir la cohérence des calculs.
 
 spcmdl <- spacemodel(stack_habitat, trophic_df)
 print(spcmdl)
+#> spacemodel: 4 layers, trophic level in brackets
+#>   sol (1), plante (2), herbivore (3), carnivore (4)
+#> 
 #> class       : SpatRaster
 #> size        : 415, 401, 4  (nrow, ncol, nlyr)
 #> resolution  : 24.93766, 24.93976  (x, y)
