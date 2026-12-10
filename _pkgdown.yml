@@ -53,6 +53,10 @@ navbar:
           href: articles/zoo_Soil_Target.html
         - text: "Spatial Trophic Transfer (Berisp-like)"
           href: articles/zoo_Berisp_full.html
+        - text: "Small Mammal Exposure to Diflufenican"
+          href: articles/zoo_diflufenican_smallmammal.html
+        - text: "Deposit of Four Pesticides at 1 m"
+          href: articles/zoo_pesticide_deposition_1m.html
 
     news:
       text: "News"

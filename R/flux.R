@@ -20,7 +20,7 @@ flux <- function(x, default = 1, normalize = TRUE) {
   }
 
   if (normalize) {
-    # On suppose que la fonction normalize_weights existe dans ton package
+    # On suppose que la fonction normalize_weights existe dans le package
     tbl <- normalize_weights(tbl)
   }
 
