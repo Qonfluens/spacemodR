@@ -137,6 +137,7 @@ print.habitat <- function(x, ...) {
 #' @return \code{x}, invisibly. Called for its side effect: a plot of the
 #' habitat zones.
 #'
+#' @method plot habitat
 #' @export
 #'
 #' @examples

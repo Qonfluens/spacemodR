@@ -21,6 +21,9 @@
 #'     (a matrix, see \code{\link{compute_kernel}}).
 #'   \item For \code{"omniscape"}: must contain \code{resistance} (SpatRaster) and \code{radius} (numeric).
 #' }
+#' @param na_rule Character. How missing cells (`NA`, e.g. non-habitat) inside
+#'   the kernel window are handled by `"convolution"` and `"fft"`: `"zero"`
+#'   (default), `"window"` or `"renormalize"`. See [compute_dispersal()].
 #'
 #' @return The \code{spacemodel} object with the specified layer updated with dispersed values.
 #'
@@ -41,7 +44,9 @@
 dispersal <- function(spacemodel,
                       layer = 1,
                       method = "convolution",
-                      method_option = list()) {
+                      method_option = list(),
+                      na_rule = c("zero", "window", "renormalize")) {
+  na_rule <- match.arg(na_rule)
 
   # Secure raster for computing
   input_rast <- spacemodel[[layer]]
@@ -50,7 +55,8 @@ dispersal <- function(spacemodel,
     x = input_rast,
     method = method,
     options = method_option,
-    mask = input_rast # Apply mask to keep original NAs
+    mask = input_rast, # Apply mask to keep original NAs
+    na_rule = na_rule
   )
   # Update the spacemodel layer
   spacemodel[[layer]] <- out_rast
@@ -70,21 +76,44 @@ dispersal <- function(spacemodel,
 #' `"convolution"` and `"fft"` compute the same convolution of each layer of
 #' `x` with `options$kernel` (a matrix with an odd number of rows and columns,
 #' laid out like a raster). Cells outside the raster count as 0, so the mass
-#' dispersed beyond the edges is lost. `NA` cells of `x` count as 0 and stay
-#' `NA` in the output. `"convolution"` uses [terra::focal()], whose cost grows
-#' with the size of the kernel; `"fft"` uses [stats::fft()] on a zero-padded
-#' grid, whose cost does not depend on the kernel size: use it for kernels
-#' larger than about 20 x 20 cells.
+#' dispersed beyond the edges is lost. `NA` cells of `x` stay `NA` in the
+#' output. `"convolution"` uses [terra::focal()], whose cost grows with the
+#' size of the kernel; `"fft"` uses [stats::fft()] on a zero-padded grid, whose
+#' cost does not depend on the kernel size: use it for kernels larger than
+#' about 20 x 20 cells. Both give the same result for each `na_rule`.
+#'
+#' `na_rule` says how `NA` cells inside the kernel window count:
+#' \itemize{
+#'   \item `"zero"` (default): they count as 0, like the cells outside the
+#'     raster. A cell next to a non-habitat cell keeps a value, but the part
+#'     of the kernel on `NA` cells is lost. Use it to spread a habitat or a
+#'     quantity (dispersal): what falls on `NA` cells is lost.
+#'   \item `"renormalize"`: the sum is divided by the weight of the kernel on
+#'     the cells that are not `NA` and inside the raster, so the result is the
+#'     kernel-weighted mean of the valid cells. Use it for an average over a
+#'     home range (exposure): an animal only feeds where it can go. With a
+#'     kernel that sums to 1, it equals `"zero"` wherever the whole window is
+#'     valid.
+#'   \item `"window"`: a window that holds an `NA` cell gives `NA`
+#'     ([terra::focal()] default). This was the rule of `"convolution"` before
+#'     spacemodR 0.4.0; it removes every cell closer than half a kernel to an
+#'     `NA` cell.
+#' }
 #'
 #' @param x SpatRaster. Source layer(s) to disperse.
 #' @param method Character. "convolution", "fft" or "omniscape".
 #' @param options List. Parameters (e.g., `kernel` for convolution and fft).
 #' @param mask SpatRaster (optional). A mask to apply after dispersion (e.g., maintain original NA structure).
+#' @param na_rule Character. `"zero"` (default), `"renormalize"` or `"window"`:
+#'   how `NA` cells inside the kernel window count (see Details). Not used by
+#'   `"omniscape"`.
 #'
 #' @return A \code{\link[terra]{SpatRaster}} object containing the dispersed values.
 #'
 #' @export
-compute_dispersal <- function(x, method = "convolution", options = list(), mask = NULL) {
+compute_dispersal <- function(x, method = "convolution", options = list(), mask = NULL,
+                              na_rule = c("zero", "window", "renormalize")) {
+  na_rule <- match.arg(na_rule)
 
   # 1. Dispatch Method
   if (method %in% c("convolution", "fft")) {
@@ -98,19 +127,24 @@ compute_dispersal <- function(x, method = "convolution", options = list(), mask 
   }
 
   if (method == "fft") {
-    out <- .fft_dispersal(x, k)
+    out <- .fft_dispersal(x, k, na_rule)
 
   } else if (method == "convolution") {
     # --- CONVOLUTION (Terra) ---
     # focal() computes a correlation: flip the kernel to get a convolution
-    out <- terra::focal(
-      x,
-      w = k[nrow(k):1, ncol(k):1, drop = FALSE],
-      fun = "sum",
-      na.policy = "omit",
-      fillvalue = 0,
-      expand = FALSE
+    w <- k[nrow(k):1, ncol(k):1, drop = FALSE]
+    focal_sum <- function(r, na.rm) terra::focal(
+      r, w = w, fun = "sum", na.rm = na.rm,
+      na.policy = "omit", fillvalue = 0, expand = FALSE
     )
+    out <- focal_sum(x, na.rm = na_rule != "window")
+    if (na_rule == "renormalize") {
+      # weight of the kernel on the valid cells (inside the raster, not NA)
+      valid <- terra::ifel(is.na(x), 0, 1)
+      den <- focal_sum(valid, na.rm = FALSE)
+      out <- terra::ifel(den > 0, out / den, NA)
+    }
+    names(out) <- names(x)   # focal() names the layers "focal_sum"
 
   } else if (method == "omniscape") {
     # --- OMNISCAPE (Julia) ---
@@ -131,7 +165,7 @@ compute_dispersal <- function(x, method = "convolution", options = list(), mask 
 
 #' Convolution of each layer of a raster with a kernel, by FFT
 #' @noRd
-.fft_dispersal <- function(x, kernel) {
+.fft_dispersal <- function(x, kernel, na_rule = "zero") {
   nr <- terra::nrow(x); nc <- terra::ncol(x)
   kr <- nrow(kernel); kc <- ncol(kernel)
   # zero padding to avoid the wrap-around of the circular convolution
@@ -142,19 +176,31 @@ compute_dispersal <- function(x, method = "convolution", options = list(), mask 
     out
   }
   fk <- stats::fft(pad(kernel))
+  conv2 <- function(m, f) {
+    conv <- Re(stats::fft(stats::fft(pad(m)) * f, inverse = TRUE)) / (pr * pc)
+    conv[rows, cols, drop = FALSE]
+  }
   rows <- (kr - 1) / 2 + seq_len(nr)
   cols <- (kc - 1) / 2 + seq_len(nc)
   positive <- all(kernel >= 0)
 
   vals <- terra::values(x, mat = TRUE)   # one column per layer, cells by row
   out_vals <- vals
+  # the whole window, for na_rule = "window"
+  if (na_rule == "window") fw <- stats::fft(pad(matrix(1, kr, kc)))
   for (i in seq_len(ncol(vals))) {
     v <- vals[, i]
-    v[is.na(v)] <- 0
-    m <- matrix(v, nr, nc, byrow = TRUE)
-    conv <- Re(stats::fft(stats::fft(pad(m)) * fk, inverse = TRUE)) / (pr * pc)
-    conv <- conv[rows, cols, drop = FALSE]
+    miss <- is.na(v)
+    v[miss] <- 0
+    conv <- conv2(matrix(v, nr, nc, byrow = TRUE), fk)
     if (positive && all(v >= 0)) conv[conv < 0] <- 0   # rounding errors of the FFT
+    if (any(miss) && na_rule == "window") {
+      touched <- conv2(matrix(as.numeric(miss), nr, nc, byrow = TRUE), fw) > 0.5
+      conv[touched] <- NA
+    } else if (na_rule == "renormalize") {
+      den <- conv2(matrix(as.numeric(!miss), nr, nc, byrow = TRUE), fk)
+      conv <- ifelse(den > 1e-12, conv / den, NA)
+    }
     out_vals[, i] <- as.vector(t(conv))
   }
   out_vals[is.na(vals)] <- NA

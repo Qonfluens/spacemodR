@@ -8,7 +8,8 @@ dispersal(
   spacemodel,
   layer = 1,
   method = "convolution",
-  method_option = list()
+  method_option = list(),
+  na_rule = c("zero", "window", "renormalize")
 )
 }
 \arguments{
@@ -31,6 +32,10 @@ dispersal(
     (a matrix, see \code{\link{compute_kernel}}).
   \item For \code{"omniscape"}: must contain \code{resistance} (SpatRaster) and \code{radius} (numeric).
 }}
+
+\item{na_rule}{Character. How missing cells (`NA`, e.g. non-habitat) inside
+the kernel window are handled by `"convolution"` and `"fft"`: `"zero"`
+(default), `"window"` or `"renormalize"`. See [compute_dispersal()].}
 }
 \value{
 The \code{spacemodel} object with the specified layer updated with dispersed values.

@@ -9,6 +9,7 @@ transfer(
   kernels,
   fluxes = NULL,
   exposure_weighting = "local",
+  na_rule = c("renormalize", "zero", "window"),
   verbose = FALSE
 )
 }
@@ -34,6 +35,15 @@ based on the predator's presence. Options are:
   \item \code{"potential"}: No weighting. Returns the pure environmental offer (potential exposure)
   regardless of the predator's density. Useful for identifying risk hotspots.
 }}
+
+\item{na_rule}{Character. How missing cells (`NA`, non-habitat of the
+consumer) inside its kernel count when the consumer searches for food:
+`"renormalize"` (default) takes the kernel-weighted mean of the food on
+the cells it can reach; `"zero"` counts them as 0; `"window"` gives `NA`
+to any cell whose window holds an `NA` cell (the rule before spacemodR
+0.4.0). See [compute_dispersal()]. With `exposure_weighting = "diffuse"`,
+the habitat is spread with `"zero"`, or `"window"` when `na_rule` is
+`"window"`.}
 
 \item{verbose}{Logical. If \code{TRUE}, prints progress information.}
 }

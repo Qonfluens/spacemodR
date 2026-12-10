@@ -21,6 +21,14 @@
 #'   \item \code{"potential"}: No weighting. Returns the pure environmental offer (potential exposure)
 #'   regardless of the predator's density. Useful for identifying risk hotspots.
 #' }
+#' @param na_rule Character. How missing cells (`NA`, non-habitat of the
+#'   consumer) inside its kernel count when the consumer searches for food:
+#'   `"renormalize"` (default) takes the kernel-weighted mean of the food on
+#'   the cells it can reach; `"zero"` counts them as 0; `"window"` gives `NA`
+#'   to any cell whose window holds an `NA` cell (the rule before spacemodR
+#'   0.4.0). See [compute_dispersal()]. With `exposure_weighting = "diffuse"`,
+#'   the habitat is spread with `"zero"`, or `"window"` when `na_rule` is
+#'   `"window"`.
 #' @param verbose Logical. If \code{TRUE}, prints progress information.
 #'
 #' @details
@@ -47,7 +55,9 @@ transfer <- function(
     kernels,
     fluxes = NULL,
     exposure_weighting = "local",
+    na_rule = c("renormalize", "zero", "window"),
     verbose = FALSE) {
+  na_rule <- match.arg(na_rule)
 
   # Checking arguments
   stopifnot(!is.null(attr(spacemodel, "trophic_tbl")))
@@ -85,7 +95,8 @@ transfer <- function(
       predator_habitat,
       pred_kernel,
       exposure_weighting,
-      use_diffusion)
+      use_diffusion,
+      na_rule = if (na_rule == "window") "window" else "zero")
 
     for (prey_name in ressources) {
 
@@ -96,7 +107,8 @@ transfer <- function(
         predator_hab = predator_habitat,
         weight_map = weight_map,
         kernel = pred_kernel,
-        use_diffusion = use_diffusion
+        use_diffusion = use_diffusion,
+        na_rule = na_rule
       )
 
       # APPLICATION DU FLUX
@@ -127,11 +139,13 @@ transfer <- function(
 #' @param weight_map SpatRaster or Numeric. The spatial weighting of the predator (local or dispersed).
 #' @param kernel Matrix or NULL. The dispersal kernel of the predator.
 #' @param use_diffusion Logical. Whether to apply convolution.
+#' @param na_rule Character. Rule for NA cells in the kernel window, see [compute_dispersal()].
 #'
 #' @return SpatRaster. The map of exposure (concentration * access * presence).
 #' @noRd
 #'
-compute_exposure_map <- function(prey_conc, predator_hab, weight_map, kernel, use_diffusion) {
+compute_exposure_map <- function(prey_conc, predator_hab, weight_map, kernel, use_diffusion,
+                                 na_rule = "renormalize") {
 
   # 1. Accessibilité : On ne mange que ce qui est dans sa zone d'habitat
   accessible_prey <- terra::mask(prey_conc, predator_hab)
@@ -142,7 +156,8 @@ compute_exposure_map <- function(prey_conc, predator_hab, weight_map, kernel, us
       x = accessible_prey,
       method = "convolution",
       options = list(kernel = kernel),
-      mask = NULL
+      mask = NULL,
+      na_rule = na_rule
     )
   } else {
     exposure_potential <- accessible_prey
@@ -219,7 +234,7 @@ apply_flux <- function(raster, fluxes, from, to) {
 #' Petite fonction helper pour alléger le code principal
 #' Calcule la carte de pondération du prédateur
 #' @noRd
-.compute_predator_weight <- function(habitat, kernel, method, use_diffusion) {
+.compute_predator_weight <- function(habitat, kernel, method, use_diffusion, na_rule = "zero") {
   if (method == "potential") return(1)
 
   if (method == "diffuse" && use_diffusion) {
@@ -227,7 +242,8 @@ apply_flux <- function(raster, fluxes, from, to) {
       x = habitat,
       method = "convolution",
       options = list(kernel = kernel),
-      mask = habitat
+      mask = habitat,
+      na_rule = na_rule
     ))
   }
   # Default "local"

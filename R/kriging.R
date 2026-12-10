@@ -355,6 +355,7 @@ print.soil_vgm <- function(x, ...) {
 #' @param all_models Logical. Draw every model of `x$comparison`? (default `TRUE`)
 #' @param ... Not used.
 #' @return A `ggplot` object.
+#' @method plot soil_vgm
 #' @export
 plot.soil_vgm <- function(x, all_models = TRUE, ...) {
   if (is.null(x$empirical)) stop("No empirical variogram attached to this model.")

@@ -325,6 +325,7 @@ compute_levels <- function(edges) {
 #' my_pal <- c("a" = "brown", "b" = "green", "c" = "blue")
 #' plot(net, colors = my_pal)
 #'
+#' @method plot trophic_tbl
 #' @export
 plot.trophic_tbl <- function(x, shift = TRUE, colors = NULL,
                              edge_width = c("none", "raw", "norm_target", "norm_source"),

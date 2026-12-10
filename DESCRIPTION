@@ -1,6 +1,6 @@
 Package: spacemodR
 Title: Wildlife Chemical Risk Mapping Through Food Webs
-Version: 0.3.5
+Version: 0.4.0
 Date: 2026-10-14
 Authors@R: 
     c(person("Virgile", "Baudrot", email = "virgile.baudrot@qonfluens.com", role = c("aut", "cre", "cph")),
