@@ -19,14 +19,27 @@
 #'   \item Ensures that the names of the raster layers match the names in the trophic table.
 #' }
 #'
-#' @return A \code{\link[terra]{SpatRaster}} object with the following additional attributes:
+#' @return An object of class \code{spacemodel}: a \code{\link[terra]{SpatRaster}}
+#' (every terra function works on it) with the following additional attributes:
 #' \itemize{
 #'   \item \code{trophic_tbl}: The \code{trophic_tbl} object passed as input.
-#'   \item \code{spacemodel}: A logical flag set to \code{TRUE}, indicating this raster
-#'   is part of a spacemodel.
+#'   \item \code{spacemodel}: A logical flag set to \code{TRUE}, kept for
+#'   compatibility with code written for earlier versions.
 #' }
+#' Printing it shows the layers with their trophic level, then the raster.
+#' \code{plot(x, graph = TRUE)} draws the food web; \code{plot(x)} and
+#' \code{plot(x, y)} plot the layers as for any \code{SpatRaster}.
 #'
 #' @seealso \code{\link[terra]{rast}}, \code{trophic_tbl}
+#'
+#' @examples
+#' library(terra)
+#' r <- rast(nrows = 10, ncols = 10, nlyrs = 2, vals = runif(200))
+#' names(r) <- c("soil", "plant")
+#' web <- trophic() |> add_link("soil", "plant", 1)
+#' model <- spacemodel(r, web)
+#' model
+#' plot(model, graph = TRUE)
 #'
 #' @export
 spacemodel <- function(raster_stack, trophic_tbl) {
@@ -40,19 +53,23 @@ spacemodel <- function(raster_stack, trophic_tbl) {
   if(dim(raster_stack)[[3]] != length(levels)){
     stop("raster_stack and trophic_tbl must have the same length")
   }
-  if(!all(names(raster_stack) %in% names(levels)) ||
-    !all(names(trophic_tbl$level) %in% names(raster_stack))
-  ) {
+  if (anyDuplicated(names(raster_stack)) ||
+      !setequal(names(raster_stack), names(levels))) {
     stop("elements in raster_stack and trophic_tbl must have the same names")
   }
 
-  # add attribute
-  attr(raster_stack, "trophic_tbl") <- trophic_tbl
-  # add class as attribute
-  attr(raster_stack, "spacemodel") <- TRUE
+  # the stack, as an object of class spacemodel (a SpatRaster)
+  model <- methods::new("spacemodel", raster_stack)
+  attr(model, "trophic_tbl") <- trophic_tbl
+  attr(model, "spacemodel") <- TRUE
 
-  return(raster_stack)
+  return(model)
 }
+
+#' @rdname spacemodel
+#' @exportClass spacemodel
+#' @importClassesFrom terra SpatRaster
+methods::setClass("spacemodel", contains = "SpatRaster")
 
 # ===============================
 # Raster Constructor
@@ -99,23 +116,27 @@ raster_stack <- function(raster_list, names=NULL) {
 # Adidtional Function for Exploring
 # ===============================
 
-#' @export
-print.spacemodel <- function(x, ...) {
-  cat("Spacemodel object\n")
-  cat("Number of raster layers:", terra::nlyr(x), "\n")
-  cat("Raster extent:", terra::ext(x), "\n")
-  trophic_tbl <- attr(x, "trophic_tbl")
-  cat("Trophic data.frame:", trophic_tbl, "\n")
-}
+#' @rdname spacemodel
+#' @param object A \code{spacemodel}.
+#' @exportMethod show
+methods::setMethod("show", "spacemodel", function(object) {
+  levels <- attr(attr(object, "trophic_tbl"), "level")
+  cat("spacemodel:", terra::nlyr(object), "layers, trophic level in brackets\n")
+  lay <- names(object)
+  cat(strwrap(paste0(lay, " (", levels[lay], ")", collapse = ", "), prefix = "  "), sep = "\n")
+  cat("\n")
+  methods::callNextMethod()
+})
 
-
-#' @export
-plot.spacemodel <- function(x, layer = 1, graph=FALSE, ...) {
-  if(graph){
-    trophic_tbl <- attr(x, "trophic_tbl")
-    return(plot(trophic_tbl))
-  }
-  # plot raster
-  terra::plot(x[[layer]], main = paste("Layer", layer))
-}
-
+#' @rdname spacemodel
+#' @param x A \code{spacemodel}.
+#' @param y Missing: all layers are plotted, as for a \code{SpatRaster}.
+#' @param graph Logical. \code{TRUE} to draw the food web instead of the layers.
+#' @param ... Passed to \code{plot()} of the food web or of the raster.
+#' @exportMethod plot
+#' @importMethodsFrom terra plot
+methods::setMethod("plot", methods::signature(x = "spacemodel", y = "missing"),
+  function(x, y, graph = FALSE, ...) {
+    if (graph) return(invisible(plot(attr(x, "trophic_tbl"), ...)))
+    terra::plot(methods::as(x, "SpatRaster"), ...)
+  })
