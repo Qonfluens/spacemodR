@@ -7,8 +7,8 @@
 get_departements_for_roi(roi)
 }
 \arguments{
-\item{roi}{A spatial object of type `sf` or `sfc` representing the region of interest.
-Use only the first geometry (polygon).}
+\item{roi}{A spatial object of type `sf` or `sfc` representing the region of interest,
+with a CRS. All its geometries are used (their union).}
 }
 \value{
 A character vector containing the codes of departments intersecting the region of interest.

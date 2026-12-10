@@ -10,8 +10,8 @@
 #' This function takes a region of interest (ROI) as an `sf` or `sfc` object
 #' and returns the codes of departments intersecting this region.
 #'
-#' @param roi A spatial object of type `sf` or `sfc` representing the region of interest.
-#' Use only the first geometry (polygon).
+#' @param roi A spatial object of type `sf` or `sfc` representing the region of interest,
+#' with a CRS. All its geometries are used (their union).
 #' @return A character vector containing the codes of departments intersecting the region of interest.
 #' @examples
 #' \donttest{
@@ -35,14 +35,22 @@ get_departements_for_roi <- function(roi) {
   dpts <- sf::st_read(
     rawToChar(httr::content(response, "raw")),
     quiet = TRUE
-  ) |>
-    sf::st_transform(2154)
-  # Reproject the region of interest to Lambert-93 (EPSG:2154)
-  roi <- sf::st_transform(roi, 2154)
-  # Use the first polygon of the region of interest
-  roi_geom <- roi[1, ]
-  # Identify departments intersecting the region of interest
-  hits <- sf::st_intersects(dpts, roi_geom, sparse = FALSE)[, 1]
-  # Return the codes of intersected departments
+  )
+  .dpt_intersect(dpts, roi)
+}
+
+#' Codes of the departments (sf with a `code` column) that intersect the union
+#' of the geometries of `roi` (sf or sfc), in Lambert-93
+#' @noRd
+.dpt_intersect <- function(dpts, roi) {
+  if (!inherits(roi, c("sf", "sfc"))) {
+    stop("'roi' must be an sf or sfc object.", call. = FALSE)
+  }
+  if (is.na(sf::st_crs(roi))) {
+    stop("'roi' has no CRS: set it with sf::st_set_crs().", call. = FALSE)
+  }
+  roi_geom <- sf::st_union(sf::st_transform(sf::st_geometry(roi), 2154))
+  dpts <- sf::st_transform(dpts, 2154)
+  hits <- lengths(sf::st_intersects(dpts, roi_geom)) > 0
   dpts$code[hits]
 }
